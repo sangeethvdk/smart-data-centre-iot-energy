@@ -23,6 +23,43 @@ Educational ESP32 control and monitoring prototype. No real AC voltage, power co
 - Source and load LEDs use 220Ω resistors. No mains circuit is connected. Timing demonstrates software logic, not the transfer time of commercial UPS systems.
 
 ## Validation
-C++ controller unit test covers source transfer, DG delay, recovery, low-battery and unavailable-DG alarm, hysteresis and remote control settings. Run:
-g++ -std=c++11 tests/control_test.cpp -o control_test && ./control_test
-Live compilation and broker connectivity must still be verified in Wokwi and the browser.
+A C++ controller unit test is included in tests/control_test.cpp; it was not run in this session.
+
+## Observed simulation tests
+Wokwi compiled and ran; a local browser dashboard connected to the public broker and received ESP32 telemetry. Dashboard commands were received by the ESP32. The run used a temporary serial diagnostic line; it did not change control logic and was removed afterward.
+
+At about 80% simulated SOC and 25°C, GRID was selected, critical and auxiliary loads were on, and the dashboard showed 1.60 kW and 99 minutes of simulated backup. Grid failure selected UPS, started DG warming, kept critical on and shed auxiliary. DG subsequently became ready and was selected alone; auxiliary resumed. Grid restoration changed back to GRID after the stable delay. Timing was observed at roughly 1-second telemetry resolution, not instrumented precisely.
+
+With grid and DG failed, UPS supplied the critical load and the generator fault alarm was active. At about 1% simulated SOC, source changed to OFF, both loads were off, alarm was active and estimated backup was zero.
+
+At 37.7°C cooling and high-temperature alarm were on; at 29.3°C cooling remained on while the alarm cleared; at 25°C cooling switched off. Dashboard auxiliary off/on and cooling force-on/auto commands changed their respective states. After stopping the simulator, the dashboard showed stale telemetry and cleared its values.
+
+Exact threshold and timing boundaries, broker disconnection/reconnection and hosted GitHub Pages operation remain unverified. These observations are simulated control logic, not real power equipment testing.
+
+Sensor-fault injection was attempted with the DHT DATA wire disconnected, but the run was stopped before telemetry confirmed the result. The wire was restored; sensor-fault response remains unverified.
+
+## Components and circuit
+One ESP32 DevKitC V4, two slide switches, one potentiometer, one DHT22, seven LEDs and seven 220-ohm resistors. The complete editable circuit is wokwi/diagram.json.
+
+Mains availability: GPIO32; DG availability: GPIO33. Inputs use internal pull-ups; a switch closed to ground represents failure. SOC potentiometer: wiper GPIO34, ends 3.3 V and GND. DHT22: DATA GPIO4, VCC 3.3 V, GND common.
+
+LED outputs: GRID GPIO13, UPS GPIO14, DG GPIO25, critical GPIO26, auxiliary GPIO27, cooling GPIO18 and alarm GPIO19. Each LED is in series with a 220-ohm resistor and returns to ground. These are indicators only, not power switches.
+
+## Control flowchart
+```mermaid
+flowchart TD
+A[Read inputs and MQTT commands] --> B{Grid available and stable}
+B -- Yes --> C[Select GRID]
+B -- No --> D[Start DG if available and track 8 second warm-up]
+D --> E{DG ready}
+E -- Yes --> F[Select DG]
+E -- No --> G{SOC above 15 percent}
+G -- Yes --> H[Select UPS and shed auxiliary]
+G -- No --> I[Select OFF]
+C --> J[Update loads cooling and alarms]
+F --> J
+H --> J
+I --> J
+J --> K[Publish telemetry]
+K --> A
+```
