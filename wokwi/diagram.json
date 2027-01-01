@@ -1,0 +1,378 @@
+{
+  "version": 1,
+  "author": "EEE IoT Lab",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 20,
+      "left": 25,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "mains",
+      "top": -95,
+      "left": 25,
+      "attrs": {
+        "bounce": "0",
+        "value": "1",
+        "label": "MAINS"
+      }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "gen",
+      "top": -95,
+      "left": 140,
+      "attrs": {
+        "bounce": "0",
+        "value": "1",
+        "label": "DG AVAILABLE"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "soc",
+      "top": -75,
+      "left": -130,
+      "attrs": {
+        "value": "820",
+        "label": "BATTERY SOC"
+      }
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht",
+      "top": 210,
+      "left": -130,
+      "attrs": {
+        "temperature": "25",
+        "humidity": "40"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "grid",
+      "top": 20,
+      "left": 205,
+      "attrs": {
+        "color": "green",
+        "label": "GRID"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rgrid",
+      "top": 64,
+      "left": 194,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ups",
+      "top": 20,
+      "left": 300,
+      "attrs": {
+        "color": "blue",
+        "label": "UPS"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rups",
+      "top": 64,
+      "left": 289,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "dg",
+      "top": 20,
+      "left": 395,
+      "attrs": {
+        "color": "yellow",
+        "label": "DG"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rdg",
+      "top": 64,
+      "left": 384,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "critical",
+      "top": 20,
+      "left": 490,
+      "attrs": {
+        "color": "green",
+        "label": "CRITICAL"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rcritical",
+      "top": 64,
+      "left": 479,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "aux",
+      "top": 140,
+      "left": 205,
+      "attrs": {
+        "color": "orange",
+        "label": "AUX"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "raux",
+      "top": 184,
+      "left": 194,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "fan",
+      "top": 140,
+      "left": 300,
+      "attrs": {
+        "color": "cyan",
+        "label": "COOLING"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rfan",
+      "top": 184,
+      "left": 289,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "alarm",
+      "top": 140,
+      "left": 395,
+      "attrs": {
+        "color": "red",
+        "label": "ALARM"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "ralarm",
+      "top": 184,
+      "left": 384,
+      "attrs": {
+        "value": "220"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "mains:2",
+      "esp:32",
+      "green",
+      []
+    ],
+    [
+      "mains:1",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "gen:2",
+      "esp:33",
+      "green",
+      []
+    ],
+    [
+      "gen:1",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "soc:SIG",
+      "esp:34",
+      "purple",
+      []
+    ],
+    [
+      "soc:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "soc:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "dht:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "dht:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "dht:SDA",
+      "esp:4",
+      "blue",
+      []
+    ],
+    [
+      "esp:13",
+      "rgrid:1",
+      "green",
+      []
+    ],
+    [
+      "rgrid:2",
+      "grid:A",
+      "green",
+      []
+    ],
+    [
+      "grid:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "esp:14",
+      "rups:1",
+      "blue",
+      []
+    ],
+    [
+      "rups:2",
+      "ups:A",
+      "blue",
+      []
+    ],
+    [
+      "ups:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "esp:25",
+      "rdg:1",
+      "yellow",
+      []
+    ],
+    [
+      "rdg:2",
+      "dg:A",
+      "yellow",
+      []
+    ],
+    [
+      "dg:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "esp:26",
+      "rcritical:1",
+      "green",
+      []
+    ],
+    [
+      "rcritical:2",
+      "critical:A",
+      "green",
+      []
+    ],
+    [
+      "critical:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "esp:27",
+      "raux:1",
+      "orange",
+      []
+    ],
+    [
+      "raux:2",
+      "aux:A",
+      "orange",
+      []
+    ],
+    [
+      "aux:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "esp:18",
+      "rfan:1",
+      "blue",
+      []
+    ],
+    [
+      "rfan:2",
+      "fan:A",
+      "blue",
+      []
+    ],
+    [
+      "fan:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "esp:19",
+      "ralarm:1",
+      "red",
+      []
+    ],
+    [
+      "ralarm:2",
+      "alarm:A",
+      "red",
+      []
+    ],
+    [
+      "alarm:C",
+      "esp:GND.2",
+      "black",
+      []
+    ]
+  ],
+  "dependencies": {}
+}
