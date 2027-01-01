@@ -43,9 +43,11 @@ With grid and DG failed, UPS supplied the critical load and the generator fault 
 
 At 37.7°C cooling and high-temperature alarm were on; at 29.3°C cooling remained on while the alarm cleared; at 25°C cooling switched off. Dashboard auxiliary off/on and cooling force-on/auto commands changed their respective states. After stopping the simulator, the dashboard showed stale telemetry and cleared its values.
 
-Exact threshold and timing boundaries, broker disconnection/reconnection and hosted GitHub Pages operation remain unverified. These observations are simulated control logic, not real power equipment testing.
+The hosted GitHub Pages dashboard received live GRID telemetry from the saved Wokwi project. Its grid-failure command produced UPS operation and auxiliary shedding; Restore returned the simulated system to GRID.
 
-Sensor-fault injection was attempted with the DHT DATA wire disconnected, but the run was stopped before telemetry confirmed the result. The wire was restored; sensor-fault response remains unverified.
+With the DHT22 DATA wire temporarily disconnected, telemetry reported tempValid=0, alarm=1 and cooling=1; the hosted dashboard showed Sensor fault and an active alarm. The saved circuit was restored by reloading the project.
+
+Exact threshold and timing boundaries and broker disconnection/reconnection remain unverified. These observations are simulated control logic, not real power equipment testing.
 
 ## Components and circuit
 One ESP32 DevKitC V4, two slide switches, one potentiometer, one DHT22, seven LEDs and seven 220-ohm resistors. The complete editable circuit is wokwi/diagram.json.
