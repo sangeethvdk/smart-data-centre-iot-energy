@@ -1,4 +1,13 @@
 # IoT-Based Smart Data Centre Power Backup and Energy Management System
+
+## Project links
+
+Wokwi: [simulation](https://wokwi.com/projects/484992067091230721)
+
+Dashboard: [GitHub Pages](https://sangeethvdk.github.io/smart-data-centre-iot-energy/) (deployment configured; allow build time)
+
+Repository: [source and documentation](https://github.com/sangeethvdk/smart-data-centre-iot-energy)
+
 Educational ESP32 control and monitoring prototype. No real AC voltage, power converter, UPS battery or generator is simulated. LEDs represent source/load outputs; the C++ state machine applies exclusive source selection. Do not connect to real electrical switchgear.
 
 ## Files
