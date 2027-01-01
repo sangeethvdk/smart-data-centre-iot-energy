@@ -74,3 +74,21 @@ I --> J
 J --> K[Publish telemetry]
 K --> A
 ```
+
+
+## Labelled wiring map
+
+```text
+ESP32 DevKit V4
+GPIO32 --- Mains switch --- GND
+GPIO33 --- DG switch ------ GND
+GPIO34 --- SOC pot wiper   (ends: 3V3 and GND)
+GPIO4  --- DHT22 DATA      (VCC: 3V3; GND: GND)
+GPIO13 --- GRID LED ----- 220R --- GND
+GPIO14 --- UPS LED ------ 220R --- GND
+GPIO25 --- DG LED ------- 220R --- GND
+GPIO26 --- Critical LED - 220R --- GND
+GPIO27 --- Auxiliary LED - 220R --- GND
+GPIO18 --- Cooling LED -- 220R --- GND
+GPIO19 --- Alarm LED ---- 220R --- GND
+```
